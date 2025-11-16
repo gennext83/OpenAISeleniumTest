@@ -1,0 +1,19 @@
+### TestCase: YouTube Search
+Open https://www.youtube.com
+Wait for 3 seconds
+Type 'Selenium C# tutorial' into input with CSS selector input#search
+Press Enter
+Wait for 3 seconds
+Click on the 2nd search result link with CSS selector ytd-video-renderer a#video-title
+
+### TestCase: Navigate to the Devices page
+Open https://vantage-qa.dev.trimarkassoc.com/
+Wait for max 10 seconds until element with id=cphMain_txtUsername is visible
+Type 'ajain@trimarkassoc.com' into input with id=cphMain_txtUsername
+Type 'Abhi1156@1ag' into input with id=cphMain_txtPassword
+Click on button with id=cphMain_btnLogIn
+Wait for max 20 seconds until element with XPath=//*[@id='fullscreen']/div[1]/div[1]/ol/li is visible
+Click on link with id=MainContent_ctl01_gvCompanies_lnkSites_33
+Wait for 10 seconds
+Click on link with XPath=//*[@id='MainContent_ctl01_gvSites_lnkDevices_1']/span
+Wait for 10 seconds

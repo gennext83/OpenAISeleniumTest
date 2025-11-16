@@ -1,0 +1,5 @@
+Open https://www.google.com
+Type 'Selenium C# tutorial' into input with name 'q'
+Press Enter
+Wait for 3 seconds
+Click on the 2nd search result link

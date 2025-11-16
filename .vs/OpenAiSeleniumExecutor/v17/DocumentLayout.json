@@ -1,0 +1,77 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C7917EBD-4996-4690-8155-6001112D5DE2}|OpenAiSeleniumExecutor.csproj|d:\\openaiseleniumexecutor\\openaiseleniumexecutor\\helpers\\openaihelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C7917EBD-4996-4690-8155-6001112D5DE2}|OpenAiSeleniumExecutor.csproj|solutionrelative:helpers\\openaihelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C7917EBD-4996-4690-8155-6001112D5DE2}|OpenAiSeleniumExecutor.csproj|d:\\openaiseleniumexecutor\\openaiseleniumexecutor\\tests\\executortests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C7917EBD-4996-4690-8155-6001112D5DE2}|OpenAiSeleniumExecutor.csproj|solutionrelative:tests\\executortests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C7917EBD-4996-4690-8155-6001112D5DE2}|OpenAiSeleniumExecutor.csproj|d:\\openaiseleniumexecutor\\openaiseleniumexecutor\\helpers\\coderunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C7917EBD-4996-4690-8155-6001112D5DE2}|OpenAiSeleniumExecutor.csproj|solutionrelative:helpers\\coderunner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ExecutorTests.cs",
+              "DocumentMoniker": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\Tests\\ExecutorTests.cs",
+              "RelativeDocumentMoniker": "Tests\\ExecutorTests.cs",
+              "ToolTip": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\Tests\\ExecutorTests.cs",
+              "RelativeToolTip": "Tests\\ExecutorTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFcAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-27T23:01:43.165Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "OpenAiHelper.cs",
+              "DocumentMoniker": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\Helpers\\OpenAiHelper.cs",
+              "RelativeDocumentMoniker": "Helpers\\OpenAiHelper.cs",
+              "ToolTip": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\Helpers\\OpenAiHelper.cs",
+              "RelativeToolTip": "Helpers\\OpenAiHelper.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-27T21:38:57.896Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CodeRunner.cs",
+              "DocumentMoniker": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\Helpers\\CodeRunner.cs",
+              "RelativeDocumentMoniker": "Helpers\\CodeRunner.cs",
+              "ToolTip": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\Helpers\\CodeRunner.cs",
+              "RelativeToolTip": "Helpers\\CodeRunner.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-27T21:38:54.785Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
