@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Newtonsoft.Json.Linq;
+using OpenQA.Selenium.BiDi.Input;
 
 namespace OpenAiSeleniumExecutor.Helpers
 {
@@ -16,8 +17,7 @@ namespace OpenAiSeleniumExecutor.Helpers
 
         public OpenAiHelper()
         {
-            // Replace with your valid OpenAI API key
-            _apiKey = "Your OpenAI API Key ";
+            _apiKey = "Your APi Key";
         }
 
         public async Task<string> ConvertStepsToCodeAsync(string filePath)
@@ -27,13 +27,12 @@ namespace OpenAiSeleniumExecutor.Helpers
 
             string instructions = File.ReadAllText(filePath);
 
-            // Split into multiple test cases using ### TestCase marker
             var scenarios = instructions.Split(new[] { "### TestCase:" }, StringSplitOptions.RemoveEmptyEntries)
                                         .Select(s => s.Trim())
                                         .ToList();
 
             if (!scenarios.Any())
-                throw new Exception("No test cases found in steps.txt. Use '### TestCase:' to define cases.");
+                throw new Exception("No test cases found in steps.txt.");
 
             var testMethods = new StringBuilder();
 
@@ -43,15 +42,20 @@ namespace OpenAiSeleniumExecutor.Helpers
                 var firstLine = lines.First().Trim();
                 var steps = string.Join("\n", lines.Skip(1));
 
+                // STRICT PROMPT
                 string systemPrompt = @"
-You are an assistant that converts plain-English test steps into executable C# Selenium NUnit code.
-Rules:
-- Do NOT include using statements, class declarations, or attributes.
-- Only return valid code lines inside a test method.
-- Assume WebDriver 'driver' and ExtentTest 'test' already exist.
-- Do NOT use SeleniumExtras or any external helper libraries.
-- Use standard Selenium methods like FindElement, WebDriverWait with lambdas, Click, SendKeys.
-- Use test.Info() logging for each step.
+You convert plain-English test steps into Selenium WebDriver C# code.
+
+STRICT RULES:
+- NEVER use SeleniumExtras.WaitHelpers or ExpectedConditions.
+- NEVER reference SeleniumExtras namespace.
+- Any waits must use lambda waits such as:
+    new WebDriverWait(driver, TimeSpan.FromSeconds(10)).Until(d => d.FindElement(By.Id(""id"")).Displayed);
+- Only output executable code lines inside a test method.
+- Assume 'driver' and 'test' already exist.
+- Log steps using: test.Info(""..."");
+- Do NOT create ExtentTest instances.
+- Do NOT generate using statements, classes, or namespaces.
 ";
 
                 using var client = new HttpClient();
@@ -77,29 +81,33 @@ Rules:
                 var response = await client.PostAsync("https://api.openai.com/v1/chat/completions", json);
                 response.EnsureSuccessStatusCode();
 
-                string result = await response.Content.ReadAsStringAsync();
-                var parsed = JObject.Parse(result);
+                string raw = await response.Content.ReadAsStringAsync();
+                var parsed = JObject.Parse(raw);
                 string code = parsed["choices"]?[0]?["message"]?["content"]?.ToString();
 
                 if (string.IsNullOrEmpty(code))
-                    throw new Exception("OpenAI did not return any code for scenario: " + firstLine);
+                    throw new Exception("No code received for test: " + firstLine);
 
+                // REMOVE ```csharp wrappers
                 code = code.Replace("```csharp", "").Replace("```", "").Trim();
+
+                // 🔥 AUTO SANITIZER — REMOVES ALL SELENIUMEXTRAS OUTPUT
+                code = CleanInvalidCode(code);
 
                 string methodName = SanitizeName(firstLine);
 
                 testMethods.AppendLine($@"
     [Test]
-    public void {methodName}() 
+    public void {methodName}()
     {{
         try
         {{
-            test = extent.CreateTest(""{firstLine}"");
+            test.Info(""Starting test: {firstLine}"");
             {code}
         }}
         catch (Exception ex)
         {{
-            test.Fail(""Test execution failed: "" + ex.Message);
+            test.Fail(""Error: "" + ex.Message);
             throw;
         }}
     }}
@@ -114,7 +122,6 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Support.UI;
 using AventStack.ExtentReports;
-using AventStack.ExtentReports.Reporter;
 using NUnit.Framework;
 using System.IO;
 ";
@@ -130,15 +137,6 @@ public class GeneratedTest
     [SetUp]
     public void Setup()
     {{
-        string reportsFolder = @""D:\OpenAiSeleniumExecutor\OpenAiSeleniumExecutor\Reports"";
-        if (!Directory.Exists(reportsFolder))
-            Directory.CreateDirectory(reportsFolder);
-
-        string reportPath = Path.Combine(reportsFolder, ""TestReport.html"");
-        var htmlReporter = new ExtentSparkReporter(reportPath);
-        extent = new ExtentReports();
-        extent.AttachReporter(htmlReporter);
-
         driver = new ChromeDriver();
         driver.Manage().Window.Maximize();
         driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(5);
@@ -150,19 +148,27 @@ public class GeneratedTest
     [TearDown]
     public void TearDown()
     {{
-        if (driver != null)
-        {{
-            driver.Quit();
-        }}
-        if (extent != null)
-        {{
-            extent.Flush();
-        }}
+        try {{ driver?.Quit(); }} catch {{}}
     }}
 }}
 ";
 
-            return (usings + "\n" + template);
+            return usings + "\n" + template;
+        }
+
+        // 🔧 Removes SeleniumExtras automatically & fixes patterns
+        private string CleanInvalidCode(string code)
+        {
+            // Remove SeleniumExtras completely
+            code = Regex.Replace(code, @"SeleniumExtras[\s\S]*?\)", "/* Removed SeleniumExtras call */");
+
+            // Remove ExpectedConditions
+            code = Regex.Replace(code, @"ExpectedConditions\.[A-Za-z0-9_]+", "/* Removed ExpectedConditions */");
+
+            // Remove using SeleniumExtras.* lines
+            code = Regex.Replace(code, @"using\s+SeleniumExtras[^\n]+", "");
+
+            return code;
         }
 
         private string SanitizeName(string title)

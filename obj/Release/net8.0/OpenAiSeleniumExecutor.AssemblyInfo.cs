@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OpenAiSeleniumExecutor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4e9fdb2909bd4d5bf91f8aaff8b76859f447d10d")]
 [assembly: System.Reflection.AssemblyProductAttribute("OpenAiSeleniumExecutor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OpenAiSeleniumExecutor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "OONIxidkX0w=",
+  "dgSpecHash": "+9NqXu31Pt8=",
   "success": true,
   "projectFilePath": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor.csproj",
   "expectedPackageFiles": [
@@ -35,7 +35,7 @@
     "C:\\Users\\gen_n\\.nuget\\packages\\openai\\2.5.0\\openai.2.5.0.nupkg.sha512",
     "C:\\Users\\gen_n\\.nuget\\packages\\razorengine.netcore.nixfix\\1.0.1\\razorengine.netcore.nixfix.1.0.1.nupkg.sha512",
     "C:\\Users\\gen_n\\.nuget\\packages\\selenium.webdriver\\4.35.0\\selenium.webdriver.4.35.0.nupkg.sha512",
-    "C:\\Users\\gen_n\\.nuget\\packages\\selenium.webdriver.chromedriver\\140.0.7339.20700\\selenium.webdriver.chromedriver.140.0.7339.20700.nupkg.sha512",
+    "C:\\Users\\gen_n\\.nuget\\packages\\selenium.webdriver.chromedriver\\142.0.7444.17500\\selenium.webdriver.chromedriver.142.0.7444.17500.nupkg.sha512",
     "C:\\Users\\gen_n\\.nuget\\packages\\system.clientmodel\\1.6.1\\system.clientmodel.1.6.1.nupkg.sha512",
     "C:\\Users\\gen_n\\.nuget\\packages\\system.collections.immutable\\9.0.0\\system.collections.immutable.9.0.0.nupkg.sha512",
     "C:\\Users\\gen_n\\.nuget\\packages\\system.diagnostics.diagnosticsource\\5.0.0\\system.diagnostics.diagnosticsource.5.0.0.nupkg.sha512",

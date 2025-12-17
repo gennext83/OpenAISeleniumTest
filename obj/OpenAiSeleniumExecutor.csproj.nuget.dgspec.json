@@ -92,7 +92,7 @@
             },
             "Selenium.WebDriver.ChromeDriver": {
               "target": "Package",
-              "version": "[140.0.7339.20700, )"
+              "version": "[142.0.7444.17500, )"
             },
             "coverlet.collector": {
               "target": "Package",

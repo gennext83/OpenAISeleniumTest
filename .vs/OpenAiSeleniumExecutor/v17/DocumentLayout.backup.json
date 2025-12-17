@@ -40,9 +40,10 @@
               "RelativeDocumentMoniker": "Tests\\ExecutorTests.cs",
               "ToolTip": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\Tests\\ExecutorTests.cs",
               "RelativeToolTip": "Tests\\ExecutorTests.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFcAAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAFYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-27T23:01:43.165Z"
+              "WhenOpened": "2025-09-27T23:01:43.165Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -52,7 +53,7 @@
               "RelativeDocumentMoniker": "Helpers\\OpenAiHelper.cs",
               "ToolTip": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\Helpers\\OpenAiHelper.cs",
               "RelativeToolTip": "Helpers\\OpenAiHelper.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAAqAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-27T21:38:57.896Z",
               "EditorCaption": ""
@@ -65,9 +66,10 @@
               "RelativeDocumentMoniker": "Helpers\\CodeRunner.cs",
               "ToolTip": "D:\\OpenAiSeleniumExecutor\\OpenAiSeleniumExecutor\\Helpers\\CodeRunner.cs",
               "RelativeToolTip": "Helpers\\CodeRunner.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAABUAAABbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-27T21:38:54.785Z"
+              "WhenOpened": "2025-09-27T21:38:54.785Z",
+              "EditorCaption": ""
             }
           ]
         }

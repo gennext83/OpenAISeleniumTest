@@ -1,7 +1,7 @@
 ### TestCase: YouTube Search
 Open https://www.youtube.com
 Wait for 3 seconds
-Type 'Selenium C# tutorial' into input with CSS selector input#search
+Type 'Selenium C# tutorial' into input with Xpath = //*[@id="center"]/yt-searchbox/div[1]/form/input
 Press Enter
 Wait for 3 seconds
 Click on the 2nd search result link with CSS selector ytd-video-renderer a#video-title

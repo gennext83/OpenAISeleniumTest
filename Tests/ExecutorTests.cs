@@ -17,86 +17,79 @@ namespace OpenAiSeleniumExecutor.Tests
         [Test]
         public void RunPlainEnglishSteps()
         {
-            // Path to steps.txt
             string filePath = Path.Combine(AppContext.BaseDirectory, "Instructions", "steps.txt");
-            if (!File.Exists(filePath))
-                throw new FileNotFoundException($"File not found: {filePath}");
 
-            // Convert steps into generated test code
             var helper = new OpenAiHelper();
             string code = helper.ConvertStepsToCodeAsync(filePath).GetAwaiter().GetResult();
 
-            // Save generated test code for inspection
             string genPath = Path.Combine(AppContext.BaseDirectory, "Instructions", "GeneratedTest.cs");
             File.WriteAllText(genPath, code);
-            Console.WriteLine($"Generated C# test saved at: {genPath}");
 
-            // Compile generated code into assembly
             var runner = new CodeRunner();
             var assembly = runner.Compile(code);
 
-            // Setup ExtentReports
             string reportsFolder = @"D:\OpenAiSeleniumExecutor\OpenAiSeleniumExecutor\Reports";
-            if (!Directory.Exists(reportsFolder))
-                Directory.CreateDirectory(reportsFolder);
+            Directory.CreateDirectory(reportsFolder);
 
             string reportPath = Path.Combine(reportsFolder, "TestReport.html");
             var htmlReporter = new ExtentSparkReporter(reportPath);
             var extent = new ExtentReports();
             extent.AttachReporter(htmlReporter);
 
+            var testClassType = assembly.GetType("GeneratedTest");
+            var testClass = Activator.CreateInstance(testClassType);
+
+            var driverField = testClassType.GetField("driver");
+            var testField = testClassType.GetField("test");
+            var extentField = testClassType.GetField("extent");
+
+            extentField.SetValue(testClass, extent);
+
+            var testMethods = testClassType.GetMethods()
+                                           .Where(m => m.GetCustomAttributes(typeof(TestAttribute), false).Any())
+                                           .ToList();
+
+            bool anyTestFailed = false;   // ← Track failures
+
             using (IWebDriver driver = new ChromeDriver())
             {
                 driver.Manage().Window.Maximize();
-                driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
-
-                // Load the GeneratedTest type from compiled assembly
-                var testClassType = assembly.GetType("GeneratedTest");
-                if (testClassType == null)
-                    throw new Exception("GeneratedTest class not found in compiled assembly");
-
-                // Create instance of the generated test class
-                var testClass = Activator.CreateInstance(testClassType);
-
-                // Inject driver and ExtentReports into the generated test class
-                var driverField = testClassType.GetField("driver", BindingFlags.Public | BindingFlags.Instance);
-                var testField = testClassType.GetField("test", BindingFlags.Public | BindingFlags.Instance);
-                var extentField = testClassType.GetField("extent", BindingFlags.Public | BindingFlags.Instance);
-
-                if (driverField != null)
-                    driverField.SetValue(testClass, driver);
-                if (extentField != null)
-                    extentField.SetValue(testClass, extent);
-
-                // Find all [Test] methods
-                var testMethods = testClassType.GetMethods(BindingFlags.Public | BindingFlags.Instance)
-                                               .Where(m => m.GetCustomAttributes(typeof(TestAttribute), false).Any())
-                                               .ToList();
+                driverField.SetValue(testClass, driver);
 
                 foreach (var method in testMethods)
                 {
-                    ExtentTest extentTest = extent.CreateTest(method.Name);
-                    if (testField != null)
-                        testField.SetValue(testClass, extentTest);
+                    var testNode = extent.CreateTest(method.Name);
+                    testField.SetValue(testClass, testNode);
 
                     try
                     {
                         Console.WriteLine($"\n--- Running Test: {method.Name} ---\n");
+
                         method.Invoke(testClass, null);
-                        extentTest.Pass($"Test {method.Name} passed.");
+                        testNode.Pass("Test completed.");
                     }
-                    catch (TargetInvocationException tie)
+                    catch (TargetInvocationException ex)
                     {
-                        extentTest.Fail($"Test {method.Name} failed: {tie.InnerException?.Message}");
-                        Console.WriteLine($"Test {method.Name} failed: {tie.InnerException?.Message}");
-                        Console.WriteLine(tie.InnerException?.StackTrace);
+                        var actual = ex.InnerException ?? ex;
+
+                        anyTestFailed = true;  // RECORD FAILURE
+
+                        testNode.Fail(actual.Message);
+                        testNode.Fail(actual.StackTrace);
+
+                        Console.WriteLine($"FAILED: {method.Name} but CONTINUING...");
                     }
                 }
             }
 
-            // Flush ExtentReports after browser closes
             extent.Flush();
             Console.WriteLine($"Report generated at: {reportPath}");
+
+            // 🔥 FINAL RUNTIME RESULT (important)
+            if (anyTestFailed)
+                Assert.Fail("One or more scenarios FAILED. Check report for details.");
+
+            Assert.Pass("All scenarios PASSED.");
         }
     }
 }

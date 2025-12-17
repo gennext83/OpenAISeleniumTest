@@ -18,7 +18,7 @@
           "Newtonsoft.Json": "13.0.4",
           "OpenAI": "2.5.0",
           "Selenium.WebDriver": "4.35.0",
-          "Selenium.WebDriver.ChromeDriver": "140.0.7339.20700",
+          "Selenium.WebDriver.ChromeDriver": "142.0.7444.17500",
           "coverlet.collector": "6.0.0"
         },
         "runtime": {
@@ -831,7 +831,7 @@
           }
         }
       },
-      "Selenium.WebDriver.ChromeDriver/140.0.7339.20700": {},
+      "Selenium.WebDriver.ChromeDriver/142.0.7444.17500": {},
       "System.ClientModel/1.6.1": {
         "dependencies": {
           "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
@@ -1169,12 +1169,12 @@
       "path": "selenium.webdriver/4.35.0",
       "hashPath": "selenium.webdriver.4.35.0.nupkg.sha512"
     },
-    "Selenium.WebDriver.ChromeDriver/140.0.7339.20700": {
+    "Selenium.WebDriver.ChromeDriver/142.0.7444.17500": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-FTsQKAGZJFx2lJnuPtFkP5QepdhXtxsRSgIUEyvwHXzrod7S5l/UdGSWJH9cRj3ZtBi6V6OyXeoR7JB3oS83Cw==",
-      "path": "selenium.webdriver.chromedriver/140.0.7339.20700",
-      "hashPath": "selenium.webdriver.chromedriver.140.0.7339.20700.nupkg.sha512"
+      "sha512": "sha512-TrBmZ8zGrEK2LEwK37Bi3Xo61B3Sx5h7TehV6bBjMiUj/rXaARcIjmrO4ErLG7XuDzrod5oMH+8sFxX6SlcQAA==",
+      "path": "selenium.webdriver.chromedriver/142.0.7444.17500",
+      "hashPath": "selenium.webdriver.chromedriver.142.0.7444.17500.nupkg.sha512"
     },
     "System.ClientModel/1.6.1": {
       "type": "package",

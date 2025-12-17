@@ -223,3 +223,4 @@ D:\OpenAiSeleniumExecutor\OpenAiSeleniumExecutor\obj\Release\net8.0\refint\OpenA
 D:\OpenAiSeleniumExecutor\OpenAiSeleniumExecutor\obj\Release\net8.0\OpenAiSeleniumExecutor.pdb
 D:\OpenAiSeleniumExecutor\OpenAiSeleniumExecutor\obj\Release\net8.0\OpenAiSeleniumExecutor.genruntimeconfig.cache
 D:\OpenAiSeleniumExecutor\OpenAiSeleniumExecutor\obj\Release\net8.0\ref\OpenAiSeleniumExecutor.dll
+D:\OpenAiSeleniumExecutor\OpenAiSeleniumExecutor\obj\Release\net8.0\OpenAiSeleniumExecutor.sourcelink.json
